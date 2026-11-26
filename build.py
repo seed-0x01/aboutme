@@ -113,10 +113,18 @@ $nq questions answered for Niko, 2026-11-17. Every figure above is bound to <cod
 
 
 def main():
+    # The published page was retired on 2026-11-26: its four answers now live
+    # in the Courtyard Residents card, which reads vitals at view-open instead
+    # of baking them. Never regenerate the stale snapshot over the redirect;
+    # an explicit output path is reserved for the data-binding fixtures.
+    if len(sys.argv) < 2:
+        print('retired: published aboutme.html is now a redirect to /#residents; '
+              'pass an explicit output path only for fixtures')
+        return
     d, v = load()
     page = render(d, v)
     assert '$name' not in page and '$blob' not in page, 'unreplaced placeholder'
-    out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'index.html')
+    out = sys.argv[1]
     with open(out, 'w') as f:
         f.write(page)
     print('wrote', out, len(page), 'bytes')
